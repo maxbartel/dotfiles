@@ -1,3 +1,6 @@
+# Ensure ~/.local/bin is in PATH (for Claude Code, etc.)
+fish_add_path -g ~/.local/bin
+
 if status is-interactive
     # zoxide (smarter cd)
     zoxide init fish | source
