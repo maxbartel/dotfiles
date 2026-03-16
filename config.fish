@@ -2,6 +2,12 @@
 fish_add_path -g ~/.local/bin
 
 if status is-interactive
+    # catppuccin theme (applied here since fish_config theme doesn't work non-interactively)
+    set -l theme_file ~/.config/fish/themes/catppuccin-frappe.theme
+    if test -f $theme_file
+        source $theme_file
+    end
+
     # zoxide (smarter cd)
     zoxide init fish | source
 

@@ -38,7 +38,7 @@ BAT_THEMES_DIR="$(bat --config-dir)/themes"
 mkdir -p "$BAT_THEMES_DIR"
 curl -fsSL https://raw.githubusercontent.com/catppuccin/bat/main/themes/Catppuccin%20Frappe.tmTheme -o "$BAT_THEMES_DIR/Catppuccin Frappe.tmTheme"
 bat cache --build
-fish -c 'yes | fish_config theme save "Catppuccin Frappe"' || fish -c 'echo "y" | fish_config theme save catppuccin-frappe' || echo "warning: could not set fish theme automatically"
+# Theme is applied via config.fish sourcing the theme file directly
 
 # Set fish as default shell
 
@@ -54,7 +54,9 @@ fi
 
 if [ "$SHELL" != "$FISH_PATH" ]; then
     echo "changing default shell to fish"
-    chsh -s "$FISH_PATH" || echo "chsh failed — you may need to run: chsh -s $FISH_PATH"
+    if ! chsh -s "$FISH_PATH" 2>/dev/null; then
+        echo "chsh failed — you may need to run: chsh -s $FISH_PATH"
+    fi
 else
     echo "fish is already the default shell"
 fi
